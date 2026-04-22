@@ -392,14 +392,13 @@ Note that the `mea.beforeEnterBegin` function is called in each matched route, f
 
 ## beforeEnterEnd
 
-After your `meta.redirectTo` has been called and after your resolves have been loaded, `meta.beforeEnterEnd` is called, this time in reverse order, from child to ancestors. It's also called when an exception occurs in your code (in one of your resolve function for instance), in which case the failure argument equals `{ error: 'resolve' }`. In this example, your code displays an error and redirects:
+After your `meta.redirectTo` has been called and after your resolves have been loaded, `meta.beforeEnterEnd` is called, this time in reverse order, from child to ancestors. It's also called when an exception occurs in your code (in one of your resolve function for instance), in which case the failure argument equals `{ context: 'resolve', error: ... }`. In this example, your code redirects to a signin page when your server returns Unauthorized while one of your resolves was fetched (resulting in an axios rejection):
 
 ```javascript
 meta: {
     beforeEnterEnd: (to, from, failure) => {
-        if (failure && failure.error == 'resolve') {
-            toast.error(i18n.global.t('global.data404'))
-            return { name: 'explore' }
+        if (failure && failure.context === 'resolve' && failure.error?.status === 401) {
+            return { name: 'signin' }
         }
     }
 }

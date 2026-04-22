@@ -1,3 +1,9 @@
+## [1.3.0] - 2026-04-22
+
+### Features:
+
+- In case of a failure when fetching a resolve, the beforeEnterEnd hook will receive the original error (for instance, an axios error due to a 401/Unauthorized http status code).
+
 ## [1.2.0] - 2025-09-19
 
 ### Features:

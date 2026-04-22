@@ -478,7 +478,7 @@ const plugin = {
 
 					// For each matched route in reverse order (child before parent), call beforeEnterEnd on its meta if it exists, with the reason of the failure. It gives a chance to the client code to react.
 					return (
-						(await callBeforeEnterEnd(to, from, { error: 'resolve' })) ?? false
+						(await callBeforeEnterEnd(to, from, { context: 'resolve', error: err })) ?? false
 					)
 				}
 
