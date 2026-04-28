@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import RouterViewEx from './RouterViewEx.vue'
 import vRouteTo from './routeTo'
 import { useRoute } from 'vue-router'
@@ -122,6 +122,9 @@ const plugin = {
 				'You must pass the router to vue-router-ex, like so: app.use(vueRouterEx, { router })'
 			)
 
+		// Create a custom reactive variable on the router so that history state can be made available to components via a v-model
+		router.vue3RouterEx = reactive({ historyState: {}})
+
 		/**
 		  Hack Vue-Router's push/replace functions to allow routing to the current route with only a history state change (Vue-Router will trigger a duplicate route error because the route path stays the same but this hack stores the state so that we can retrieve it later)
 		*/
@@ -204,7 +207,10 @@ const plugin = {
 				const transitionDep = deps.find((dep) => dep.name == '$transition$')
 				if (transitionDep) {
 					transitionDep.fn = function () {
-						return { to, from }
+						const result = { to, from }
+						if (router.vue3RouterEx.historyStatePrep)
+							result.historyState = router.vue3RouterEx.historyStatePrep
+						return result
 					}
 					transitionDep.args = []
 				}
@@ -515,11 +521,11 @@ const plugin = {
 				// Save the history state in a reactive variable that the route component
 				// can get through a model. Without a reactive variable, in case of duplicate route,
 				// there would be no way for the component to know that the state changed
-				router.vue3RouterEx.historyState.value =
+				router.vue3RouterEx.historyState =
 					router.vue3RouterEx.historyStatePrep.props ??
 					router.vue3RouterEx.historyStatePrep
 
-				router.vue3RouterEx.historyStatePrep = undefined
+				delete router.vue3RouterEx.historyStatePrep
 			}
 
 			// For each matched route in reverse order, call beforeEnter on its meta if it exists

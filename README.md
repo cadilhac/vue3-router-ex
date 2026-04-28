@@ -164,7 +164,7 @@ meta: {
 ```
 
 `resolve` is an object whose key/value pairs each correspond to the name of a data and a function (or an array whose last item is a function) that returns either its value or a Promise. In both cases, it can have a list of arguments which are considered dependencies, each dependency being another value or promise, either defined in the current route or in a parent route.  
-As you can see, there are two resolves here: `game` and `pageTitle`. In the case of `game`, the `$transition$` dependency is a special one. It is handled by the plugin and is simply an object containing the 'from' and 'to' routes, i.e. `{ to, from }`. You don't need to define this resolve. It will always be here for you. The body of the `game` function is a classic async call to the server. In the case of `pageTitle`, the argument is `game` and it returns a localized string containing the game name (better to use i18n here).
+As you can see, there are two resolves here: `game` and `pageTitle`. In the case of `game`, the `$transition$` dependency is a special one. It is handled by the plugin and is simply an object containing the 'from' and 'to' routes as well as the history state if any (passed to router.push), i.e. `{ to, from, historyState }`. You don't need to define this resolve. It will always be here for you. The body of the `game` function is a classic async call to the server. In the case of `pageTitle`, the argument is `game` and it returns a localized string containing the game name (better to use i18n here).
 
 Your resolves can be defined in any order. The plugin takes care of handling them in the correct order.
 

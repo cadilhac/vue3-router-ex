@@ -1,9 +1,9 @@
 <template>
 	<router-view :name="name" v-slot="{ Component, route }">
 		<Transition v-if="transition" :name="transition">
-			<component :is="component ?? Component" v-bind="route.meta.props" v-model:routeState="state" />
+			<component :is="component ?? Component" v-bind="route.meta.props" v-model:routeState="router.vue3RouterEx.historyState" />
 		</Transition>
-		<component v-else :is="component ?? Component" v-bind="route.meta.props" v-model:routeState="state" />
+		<component v-else :is="component ?? Component" v-bind="route.meta.props" v-model:routeState="router.vue3RouterEx.historyState" />
 	</router-view>
 </template>
 
@@ -11,15 +11,10 @@
 import { ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-const state = ref({})
-
 const props = defineProps(['name', 'transition'])
 
 const route = useRoute()
 const router = useRouter()
-
-// Create a custom prop on the route that will store our reactive route's history state
-router.vue3RouterEx = { historyState: state }
 
 const component = shallowRef(null)
 

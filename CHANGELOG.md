@@ -1,3 +1,13 @@
+## [1.3.1] - 2026-04-29
+
+### Features:
+
+- The history state is now passed to the resolve functions via $transition$.
+
+### Fixes:
+
+- The history state was not correctly passed to components via defineModel.
+
 ## [1.3.0] - 2026-04-22
 
 ### Features:
