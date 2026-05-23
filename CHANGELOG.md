@@ -1,3 +1,9 @@
+## [1.3.2] - 2026-05-23
+
+### Fixes:
+
+- Fix so that defineResolves returns correct values when routing to a same route with different params.
+
 ## [1.3.1] - 2026-04-29
 
 ### Features:
