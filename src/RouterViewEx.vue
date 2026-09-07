@@ -1,14 +1,15 @@
 <template>
 	<router-view :name="name" v-slot="{ Component, route }">
+		<!-- In previous versions, v-bind="route.meta.props" was passed to the component -->
 		<Transition v-if="transition" :name="transition">
-			<component :is="component ?? Component" v-bind="route.meta.props" v-model:routeState="router.vue3RouterEx.historyState" />
+			<component :is="component ?? Component" v-model:routeState="router.vue3RouterEx.historyState" />
 		</Transition>
-		<component v-else :is="component ?? Component" v-bind="route.meta.props" v-model:routeState="router.vue3RouterEx.historyState" />
+		<component v-else :is="component ?? Component" v-model:routeState="router.vue3RouterEx.historyState" />
 	</router-view>
 </template>
 
 <script setup>
-import { ref, shallowRef, watch } from 'vue'
+import { shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const props = defineProps(['name', 'transition'])

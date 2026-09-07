@@ -425,9 +425,7 @@ const plugin = {
                     to.meta.routeResolvesFn = (propNames) => {
                         return propNames.reduce((acc, key) => {
                             // Only copy the property if it actually exists in the original object
-                            if (key in to.meta.routeResolves) {
-                                acc[key] = to.meta.routeResolves[key]
-                            }
+                            acc[key] = key in to.meta.routeResolves ? to.meta.routeResolves[key] : ref()
                             return acc
                         }, {})
                     }

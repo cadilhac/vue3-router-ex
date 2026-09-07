@@ -189,7 +189,9 @@ In your component, you can easily access your resolves with the defineResolves f
     const { game, pageTitle } = defineResolves(['game', 'pageTitle'])
 ```
 
-Destructuration is mandatory if you want to use the resolves in your template, as each resolve is reactive. And since they are reactive, you can [watch](https://vuejs.org/guide/essentials/watchers) for them, which is very useful when transitioning from a route to the same route that has different parameter values.
+Destructuration is mandatory if you want to use the resolves in your template, as each resolve is reactive. And since they are reactive, you can [watch](https://vuejs.org/guide/essentials/watchers) them, which is very useful when transitioning from a route to the same route that has different parameter values.
+
+If the resolve name does not correspond to an actual resolve defined in your route, then a ref(undefined) is returned.
 
 # Component props
 
@@ -299,7 +301,7 @@ In the second case, the function receives the view name and the route (for acces
 ```javascript
 meta: {
     components: (viewName, route) => {
-        const game = route.meta.props.game
+        const game = route.meta.resolves.game
 
         if (game.isMine) {
             if (viewName === 'MainContent')
@@ -313,7 +315,7 @@ meta: {
 }
 ```
 
-There is no resolver this time because, at this stage, all your filtered resolves have been loaded and they are available in `route.meta.props`. You just need a view name to know what component to place in there.
+There is no resolver this time because, at this stage, all your filtered resolves have been loaded and they are available in `route.meta.resolves`. You just need a view name to know what component to place in there.
 
 In both examples, the component is lazy loaded (this is not an obligation as you could just write `return MyPersonalGame`). This is a perfect way to load only what you need and the perfect use case for me is discriminating between templates used on desktops and templates used on mobiles (and if you do it well, there is no need to duplicate the code in your MypersonalGame.vue and MyPersonalGame.phone.vue files).
 
@@ -419,8 +421,8 @@ meta: {
             return
         }
 
-        // Handle page title that can be set statically (in meta) or dynamically in resolves (put in meta.props from resolves)
-        const pageTitle = to.meta.pageTitle ?? to.meta?.props?.pageTitle
+        // Handle page title that can be set statically (in meta) or dynamically in resolves (put in meta.resolves from resolves)
+        const pageTitle = to.meta.pageTitle ?? to.meta?.resolves?.pageTitle
         if (pageTitle) {
             const { appSettings } = useAppSettings()
             document.title = pageTitle[appSettings.lang] || pageTitle

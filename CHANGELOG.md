@@ -1,3 +1,9 @@
+## [1.3.3] - 2026-09-07
+
+### Fixes:
+
+- When calling defineResolves with a resolve name that does not exist in your route, a ref(undefined) is returned isntead of null.
+
 ## [1.3.2] - 2026-05-23
 
 ### Fixes:
