@@ -122,13 +122,13 @@ const plugin = {
 		*/
         const originalPush = router.push
         router.push = (route) => {
-            if (route.state) router.vue3RouterEx.historyStatePrep = route.state
+            router.vue3RouterEx.historyStatePrep = route.state
             return originalPush.call(this, route)
         }
 
         const originalReplace = router.replace
-        router.replaceWithState = (route) => {
-            if (route.state) router.vue3RouterEx.historyStatePrep = route.state
+        router.replace = (route) => {
+            router.vue3RouterEx.historyStatePrep = route.state
             return originalReplace.call(this, route)
         }
 
@@ -199,9 +199,7 @@ const plugin = {
                 const transitionDep = deps.find((dep) => dep.name == '$transition$')
                 if (transitionDep) {
                     transitionDep.fn = function () {
-                        const result = { to, from }
-                        if (router.vue3RouterEx.historyStatePrep)
-                            result.historyState = router.vue3RouterEx.historyStatePrep
+                        const result = { to, from, historyState: router.vue3RouterEx.historyStatePrep }
                         return result
                     }
                     transitionDep.args = []
@@ -477,15 +475,13 @@ const plugin = {
 
             // Failure or not (but especially when there is one when the destination route is
             // the same as the current one), give a chance to get the history state set in router.push
-            if (router.vue3RouterEx?.historyState && router.vue3RouterEx?.historyStatePrep) {
-                // Save the history state in a reactive variable that the route component
-                // can get through a model. Without a reactive variable, in case of duplicate route,
-                // there would be no way for the component to know that the state changed
-                router.vue3RouterEx.historyState =
-                    router.vue3RouterEx.historyStatePrep.props ?? router.vue3RouterEx.historyStatePrep
+            // Save the history state in a reactive variable that the route component
+            // can get through a model. Without a reactive variable, in case of duplicate route,
+            // there would be no way for the component to know that the state changed
+            router.vue3RouterEx.historyState =
+                router.vue3RouterEx.historyStatePrep?.props ?? router.vue3RouterEx.historyStatePrep
 
-                delete router.vue3RouterEx.historyStatePrep
-            }
+            delete router.vue3RouterEx.historyStatePrep
 
             // For each matched route in reverse order, call beforeEnter on its meta if it exists
             const routes = to.matched.toReversed()

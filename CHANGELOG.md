@@ -1,3 +1,9 @@
+## [1.3.4] - 2026-12-08
+
+### Fixes:
+
+- Routing to the same route with a different state value now correctly triggers onUpdated in the component receiving it as a model.
+
 ## [1.3.3] - 2026-09-07
 
 ### Fixes:
