@@ -9,7 +9,7 @@
   },
   "private": false,
   "name": "@cadilhac/vue3-router-ex",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "A plugin for Vue 3 that extends Vue Router with a dash of resolves, states and reachable named views.",
   "license": "MIT",
   "keywords": [
@@ -36,7 +36,7 @@
       "import": "./dist/vue3-router-ex.js",
       "require": "./dist/vue3-router-ex.umd.cjs"
     },
-    "./styles": "./dist/style.css"
+    "./styles": "./dist/vue3-router-ex.css"
   },
   "scripts": {
     "dev": "vite",

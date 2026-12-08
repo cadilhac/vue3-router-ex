@@ -1,3 +1,9 @@
+## [1.3.5] - 2026-12-08
+
+### Fixes:
+
+- 1.3.4 was broken if you imported the styles, due to a change in vite.
+
 ## [1.3.4] - 2026-12-08
 
 ### Fixes:

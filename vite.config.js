@@ -14,6 +14,7 @@ export default defineConfig({
       name: "vue3-router-ex",
       // the name of the output files when the build is run
       fileName: "vue3-router-ex",
+      cssFileName: 'vue3-router-ex'
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled
